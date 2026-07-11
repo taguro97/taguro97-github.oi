@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Animation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff4d6d);
+}
+
+/* Floating Hearts */
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.hearts span{
+    position:absolute;
+    display:block;
+    color:rgba(255,255,255,0.8);
+    font-size:20px;
+    animation:float 10s linear infinite;
+    bottom:-50px;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(0);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh) scale(2);
+        opacity:0;
+    }
+}
+
+/* Main Heart */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.heart{
+    width:170px;
+    height:170px;
+    background:#ff1744;
+    position:relative;
+    transform:rotate(-45deg);
+    animation:beat 1s infinite;
+    cursor:pointer;
+    box-shadow:0 0 60px rgba(255,0,80,.6);
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:170px;
+    height:170px;
+    background:#ff1744;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-85px;
+    left:0;
+}
+
+.heart::after{
+    left:85px;
+    top:0;
+}
+
+@keyframes beat{
+    0%,100%{
+        transform:rotate(-45deg) scale(1);
+    }
+    25%{
+        transform:rotate(-45deg) scale(1.1);
+    }
+    50%{
+        transform:rotate(-45deg) scale(0.95);
+    }
+    75%{
+        transform:rotate(-45deg) scale(1.15);
+    }
+}
+
+h1{
+    color:white;
+    margin-top:70px;
+    font-size:40px;
+    text-shadow:0 0 20px white;
+}
+
+p{
+    color:white;
+    margin-top:10px;
+    font-size:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+    <div class="heart" id="heart"></div>
+    <h1>I ❤️ You</h1>
+    <p>Click the Heart</p>
+</div>
+
+<script>
+const heartsContainer=document.querySelector(".hearts");
+
+// Floating Hearts
+function createHeart(){
+    const heart=document.createElement("span");
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(15+Math.random()*40)+"px";
+    heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },11000);
+}
+
+setInterval(createHeart,300);
+
+// Click Effect
+const heart=document.getElementById("heart");
+
+heart.addEventListener("click",()=>{
+
+    heart.style.animation="none";
+
+    setTimeout(()=>{
+        heart.style.animation="beat .6s infinite";
+    },50);
+
+    for(let i=0;i<25;i++){
+
+        let love=document.createElement("span");
+        love.innerHTML="💖";
+
+        love.style.position="absolute";
+        love.style.left="50%";
+        love.style.top="50%";
+        love.style.fontSize=(15+Math.random()*30)+"px";
+        love.style.transform="translate(-50%,-50%)";
+
+        document.body.appendChild(love);
+
+        let x=(Math.random()-0.5)*700;
+        let y=(Math.random()-0.5)*700;
+
+        love.animate([
+            {
+                transform:"translate(-50%,-50%) scale(1)",
+                opacity:1
+            },
+            {
+                transform:`translate(${x}px,${y}px) scale(0)`,
+                opacity:0
+            }
+        ],{
+            duration:2000,
+            easing:"ease-out"
+        });
+
+        setTimeout(()=>{
+            love.remove();
+        },2000);
+
+    }
+
+});
+</script>
+
+</body>
+</html>
